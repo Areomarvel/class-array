@@ -53,14 +53,24 @@ function showItem() {
             <div class="my-2 row">
                 <p class='text-start'>${i + 1}. ${allItems[i]}</p>
                 <div class="d-flex gap-2">
-                    <button class="btn btn-sm btn-danger" onclick="deleteItem(${i})">Delete</button>
-                    <button class="btn btn-sm btn-warning">Edit</button>
+                    <button class="btn btn-sm btn-danger " onclick="deleteItem(${i})">Delete</button>
+                    <button class="btn btn-sm btn-warning"data-bs-toggle="modal" data-bs-target="#exampleModal" onclick="setEditIndex(${i})">Edit</button>
                 </div>
             </div>
         `
     }
 }
 
+
+const saveEdit = () => {
+    const editInput = document.getElementById('editItem')
+    if (editInput.value.trim() === '') {
+        alert('Please fill in the empty input!')
+    } else {
+        console.log(editInput.value);
+    }
+}
+    
 // for(let i=0; i<3; i++) {
 //     0
 //     1
