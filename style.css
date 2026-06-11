@@ -1,0 +1,213 @@
+/* =========================
+   RESET
+========================= */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+    --primary:#2563eb;
+    --primary-dark:#1d4ed8;
+    --success:#10b981;
+    --bg:#f1f5f9;
+    --card:#ffffff;
+    --text:#0f172a;
+    --muted:#64748b;
+    --border:#e2e8f0;
+}
+
+body{
+    font-family: 'Inter', sans-serif;
+    min-height:100vh;
+    background:linear-gradient(135deg,#dbeafe,#f8fafc);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+/* =========================
+   APP CONTAINER
+========================= */
+.app{
+    width:100%;
+    max-width:700px;
+}
+
+/* =========================
+   HEADER
+========================= */
+.header{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.brand{
+    font-size:3rem;
+    font-weight:700;
+    color:var(--text);
+    margin-bottom:10px;
+}
+
+.lead{
+    color:var(--muted);
+    font-size:1rem;
+}
+
+/* =========================
+   PANEL
+========================= */
+.panel{
+    background:var(--card);
+    padding:30px;
+    border-radius:20px;
+    box-shadow:
+    0 10px 25px rgba(0,0,0,.08),
+    0 4px 10px rgba(0,0,0,.04);
+}
+
+/* =========================
+   INPUT + BUTTON
+========================= */
+.controls{
+    display:flex;
+    gap:12px;
+}
+
+.phones{
+    flex:1;
+    padding:15px;
+    border:2px solid var(--border);
+    border-radius:12px;
+    font-size:16px;
+    transition:.3s ease;
+}
+
+.phones:focus{
+    outline:none;
+    border-color:var(--primary);
+    box-shadow:0 0 0 4px rgba(37,99,235,.15);
+}
+
+.addphone{
+    border:none;
+    padding:15px 25px;
+    border-radius:12px;
+    background:var(--primary);
+    color:white;
+    font-weight:600;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    transition:.3s ease;
+}
+
+.addphone:hover{
+    background:var(--primary-dark);
+    transform:translateY(-2px);
+}
+
+.addphone:active{
+    transform:scale(.98);
+}
+
+/* =========================
+   RESULTS
+========================= */
+#result{
+    margin-top:25px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+/* If JS creates list-group-item */
+#result .list-group-item{
+    list-style:none;
+    background:#f8fafc;
+    border:1px solid var(--border);
+    border-left:5px solid var(--success);
+    padding:15px;
+    border-radius:12px;
+    font-weight:600;
+    color:var(--text);
+    transition:.3s ease;
+}
+
+#result .list-group-item:hover{
+    background:#eff6ff;
+    transform:translateX(5px);
+}
+
+/* Alternative styling */
+.phone-item{
+    list-style:none;
+    background:#f8fafc;
+    border:1px solid var(--border);
+    border-left:5px solid var(--success);
+    padding:15px;
+    border-radius:12px;
+    font-weight:600;
+}
+
+/* =========================
+   MESSAGE
+========================= */
+#message{
+    margin-top:15px;
+    text-align:center;
+    color:var(--muted);
+    font-size:14px;
+}
+
+/* =========================
+   HIDDEN LABEL
+========================= */
+.visually-hidden{
+    position:absolute;
+    width:1px;
+    height:1px;
+    overflow:hidden;
+    clip:rect(0,0,0,0);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width:768px){
+
+    .panel{
+        padding:20px;
+    }
+
+    .brand{
+        font-size:2rem;
+    }
+
+    .controls{
+        flex-direction:column;
+    }
+
+    .addphone{
+        width:100%;
+        justify-content:center;
+    }
+}
+
+@media (max-width:480px){
+
+    .brand{
+        font-size:1.8rem;
+    }
+
+    .phones{
+        font-size:14px;
+    }
+
+    .addphone{
+        font-size:14px;
+    }
+}
